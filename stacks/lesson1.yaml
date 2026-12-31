@@ -1,0 +1,62 @@
+stacks:
+- name: CREATE
+  count: 1
+  executor: ["python3", "-W", "ignore", "-c"]
+  timeouts: 5m
+  vars: &run_vars
+  - {name: seristack_status, value: "null", allowed_value: ["null"]}
+  - &dir {name: results_dir, value: "results", allowed_regex: 'regex("^[A-Za-z0-9_./-]+$")'}
+  - {name: shots, value: "4000", allowed_regex: 'regex("^[0-9]+$")'}
+  - {name: seed, value: "42", allowed_regex: 'regex("^[0-9]+$")'}
+  cmds: &run
+  - |
+    import os
+    SHOTS = int("{{.Vars.shots}}")
+    SEED = int("{{.Vars.seed}}")
+    import json
+    import numpy as np
+    zero = np.array([1, 0], dtype=complex)
+    H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+    probs = np.abs(H @ zero) ** 2
+    flips = np.random.default_rng(SEED).choice(["0", "1"], size=SHOTS, p=probs / probs.sum())
+    result = {"probabilities": probs.round(3).tolist(), "ones_ratio": float((flips == "1").mean())}
+    doc = {"id": "lesson01", "output": {"result_json": json.dumps(result)}}
+    folder = "{{.Vars.results_dir}}"
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "lesson01.json"), "w") as f:
+        json.dump(doc, f, indent=2)
+    print(json.dumps(doc))
+
+- name: UPDATE
+  count: 1
+  executor: ["python3", "-W", "ignore", "-c"]
+  timeouts: 5m
+  vars: *run_vars
+  cmds: *run
+
+- name: READ
+  count: 1
+  executor: ["python3", "-c"]
+  vars: &file_vars [*dir]
+  cmds:
+  - |
+    import os
+    path = os.path.join("{{.Vars.results_dir}}", "lesson01.json")
+    print(open(path).read() if os.path.exists(path) else '{"not_found": true}')
+
+- name: DELETE
+  count: 1
+  executor: ["python3", "-c"]
+  vars: *file_vars
+  cmds:
+  - |
+    import os
+    path = os.path.join("{{.Vars.results_dir}}", "lesson01.json")
+    if os.path.exists(path):
+        os.remove(path)
+    print('{"deleted": true}')
+
+- name: RECREATE_ON
+  count: 1
+  cmds:
+  - echo '["results_dir"]'
