@@ -28,7 +28,8 @@ Check all lessons: `python tests/check.py`
 
 | Lesson | Topic | Look for | Does not show |
 |---|---|---|---|
-| 01 | Vectors and probability | H turns state 0 into a 50/50 split | Anything about hardware |
+| 1 | Vectors and probability | H turns state 0 into a 50/50 split | Anything about hardware |
+| 2 | Measurement | Ratios follow the squared amplitudes | A single shot reveals the state |
 
 
 ## Inputs
