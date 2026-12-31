@@ -3,7 +3,7 @@
 > I'm learning quantum computing in public, coming from infrastructure.
 > These are small local simulations, and corrections are welcome.
 
-Forty-eight small lessons, run with SeriStack or Terraform. Everything is simulated locally.
+Small lessons, run with SeriStack or Terraform. Everything is simulated locally.
 Each lesson is one file, `stacks/lessonNN.yaml`.
 See [the lessons in pictures](docs/pictures.md).
 
@@ -12,7 +12,7 @@ See [the lessons in pictures](docs/pictures.md).
     python3 -m venv .venv && source .venv/bin/activate
     pip install -r requirements.txt
 
-    seristack trigger -c stacks/lesson01.yaml -s CREATE   # one lesson
+    seristack trigger -c stacks/lesson1.yaml -s CREATE   # one lesson
     terraform init && terraform apply               # all 48
 
 Tested on Linux. Requires SeriStack CLI 0.4.13, or Terraform 1.14+ with the `TechXploreLabs/opsy` provider 2.0.3.
@@ -34,7 +34,7 @@ Check all lessons: `python tests/check.py`
 ## Inputs
 
     terraform apply -var shots=2000 -var 'lessons=[1]'
-    terraform apply -var 'lesson_inputs={lesson13={secret="11001"}}'
+    terraform apply
     seristack trigger -c stacks/lesson1.yaml -s CREATE 
 
 All settings are optional; see `terraform.tfvars.example`.
