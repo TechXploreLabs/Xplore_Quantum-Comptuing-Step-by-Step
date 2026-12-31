@@ -1,4 +1,4 @@
-# Xplore_Quantum-Comptuing-Step-by-Step
+# Xplore_Quantum-Computing-Step-by-Step
 
 > I'm learning quantum computing in public, coming from infrastructure.
 > These are small local simulations, and corrections are welcome.
