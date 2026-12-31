@@ -10,3 +10,9 @@ Diagrams are in [pictures.md](pictures.md).
 **Idea:** as a list of numbers called amplitudes. Gates are matrices that change the list.
 **Math:** H|0> = (|0> + |1>)/√2, and probability = |amplitude|².
 **Does not prove:** anything about hardware. This is plain NumPy.
+
+## 02 Measurement
+**Question:** what do we see when we look?
+**Idea:** one outcome per shot. Many shots reveal the probabilities.
+**Math:** for a|0> + b|1>, P(0) = |a|², P(1) = |b|², and |a|² + |b|² = 1.
+**Does not prove:** that one shot reveals a or b.

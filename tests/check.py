@@ -7,7 +7,7 @@ CHECKS = {
 
 out = {}
 results = tempfile.mkdtemp()
-first, last = (int(a) for a in (sys.argv[1:3] or (1, 1)))
+first, last = (int(a) for a in (sys.argv[1:3] or (1, 2)))
 for path in [f"stacks/lesson{i}.yaml" for i in range(first, last + 1)]:
     name = os.path.splitext(os.path.basename(path))[0]
     create = next(s for s in yaml.safe_load(open(path))["stacks"] if s["name"] == "CREATE")
