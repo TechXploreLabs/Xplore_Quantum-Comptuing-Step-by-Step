@@ -10,3 +10,12 @@ flowchart LR
   A["state 0 = (1, 0)"] -->|"multiply by H"| B["(0.707, 0.707)"]
   B -->|"square the size"| C["50% gives 0, 50% gives 1"]
 ```
+
+## 2 Measurement
+
+```mermaid
+flowchart LR
+  A["qubit: a·0 + b·1"] --> M{Measure}
+  M -->|"probability |a|²"| Z["0"]
+  M -->|"probability |b|²"| O["1"]
+```

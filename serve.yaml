@@ -18,8 +18,8 @@ stacks:
   executor: ["bash", "-c"]
   timeouts: 5m
   vars:
-  - {name: lesson, value: "lesson05", allowed_regex: 'regex("^lesson([1-9][0-9])$")'}
-  - {name: shots, value: "4000", allowed_regex: 'regex("^[1-9][0-9]{2,4}$")'}
-  - {name: seed, value: "42", allowed_regex: 'regex("^[0-9]{1,6}$")'}
+  - {name: lesson, value: "lesson2", allowed_regex: 'regex("^lesson[1-9][0-9]*$")'}
+  - {name: shots, value: "4000", allowed_regex: 'regex("^[0-9]+$")'}
+  - {name: seed, value: "42", allowed_regex: 'regex("^[0-9]+$")'}
   cmds:
   - seristack trigger -c "stacks/{{.Vars.lesson}}.yaml" -s CREATE --vars shots={{.Vars.shots}} --vars seed={{.Vars.seed}}

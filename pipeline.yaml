@@ -4,5 +4,5 @@ stacks:
   count: 1
   executor: ["bash", "-c"]
   timeouts: 5m
-  cmds: ["python3 tests/check.py 1"]
+  cmds: ["python3 tests/check.py 1 2"]
 

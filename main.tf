@@ -15,7 +15,7 @@ provider "opsy" {
 }
 
 resource "opsy_seristack" "lesson" {
-  for_each = toset([for n in (var.lessons == null ? range(1, 2) : tolist(var.lessons)) : "lesson${n}" ])
+  for_each = toset([for n in (var.lessons == null ? range(1, 3) : tolist(var.lessons)) : "lesson${n}" ])
   type     = each.key # one file per lesson in stacks/
 
   vars = merge(
