@@ -3,6 +3,7 @@ import json, math, os, subprocess, sys, tempfile, yaml
 
 CHECKS = {
     "lesson1": lambda r: (abs(r["ones_ratio"] - 0.5) < 0.05),
+    "lesson2": lambda r: (r["zero_state"] == {"0": 4000}),
 }
 
 out = {}
