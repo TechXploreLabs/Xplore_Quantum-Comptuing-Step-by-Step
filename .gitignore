@@ -1,0 +1,6 @@
+.terraform/
+*.tfstate*
+results/
+changes.log
+__pycache__/
+terraform.tfvars

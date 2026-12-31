@@ -1,0 +1,8 @@
+# Local CI workflow: seristack trigger -c pipeline.yaml
+stacks:
+- name: basics
+  count: 1
+  executor: ["bash", "-c"]
+  timeouts: 5m
+  cmds: ["python3 tests/check.py 1"]
+
