@@ -16,3 +16,9 @@ Diagrams are in [pictures.md](pictures.md).
 **Idea:** one outcome per shot. Many shots reveal the probabilities.
 **Math:** for a|0> + b|1>, P(0) = |a|², P(1) = |b|², and |a|² + |b|² = 1.
 **Does not prove:** that one shot reveals a or b.
+
+## 3 Gates and superposition
+**Question:** is superposition just a coin toss?
+**Idea:** no. Applying H twice undoes it, which tossing a coin twice cannot do.
+**Math:** HH = I and HZH = X.
+**Does not prove:** any speed advantage.

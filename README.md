@@ -13,7 +13,7 @@ See [the lessons in pictures](docs/pictures.md).
     pip install -r requirements.txt
 
     seristack trigger -c stacks/lesson1.yaml -s CREATE   # one lesson
-    terraform init && terraform apply               # all 48
+    terraform init && terraform apply              
 
 Tested on Linux. Requires SeriStack CLI 0.4.13, or Terraform 1.14+ with the `TechXploreLabs/opsy` provider 2.0.3.
 
@@ -30,6 +30,7 @@ Check all lessons: `python tests/check.py`
 |---|---|---|---|
 | 1 | Vectors and probability | H turns state 0 into a 50/50 split | Anything about hardware |
 | 2 | Measurement | Ratios follow the squared amplitudes | A single shot reveals the state |
+| 3 | Gates | HH returns 0, HZH acts like X | Superposition is just a random coin |
 
 
 ## Inputs

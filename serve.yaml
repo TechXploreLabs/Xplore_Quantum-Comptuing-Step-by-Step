@@ -18,7 +18,7 @@ stacks:
   executor: ["bash", "-c"]
   timeouts: 5m
   vars:
-  - {name: lesson, value: "lesson2", allowed_regex: 'regex("^lesson[1-9][0-9]*$")'}
+  - {name: lesson, value: "lesson3", allowed_regex: 'regex("^lesson[1-9][0-9]*$")'}
   - {name: shots, value: "4000", allowed_regex: 'regex("^[0-9]+$")'}
   - {name: seed, value: "42", allowed_regex: 'regex("^[0-9]+$")'}
   cmds:

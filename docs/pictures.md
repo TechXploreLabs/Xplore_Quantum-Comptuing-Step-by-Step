@@ -19,3 +19,12 @@ flowchart LR
   M -->|"probability |a|²"| Z["0"]
   M -->|"probability |b|²"| O["1"]
 ```
+
+## 3 Gates
+
+```
+0 ──X──M          always 1
+0 ──H──M          0 or 1, half each
+0 ──H──H──M       always 0
+0 ──H──Z──H──M    always 1
+```
